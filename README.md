@@ -1,18 +1,62 @@
-# ns-2.35 with IDMIDR patched.
-Installation:
-* Open a terminal and paste the following commands one by one:
-  - `cd`
-  - `sudo apt-get update && sudo apt-get install build-essential autoconf automake libxmu-dev gcc git`
-  - `git clone https://github.com/idmidr/ns-allinone-2.35.git`
-  - `cd ns-allinone-2.35/`
-  - `./install`
-* Paste the following lines at the end of `~/.bashrc` file (you can open and edit that file pasting the `gedit ~/.bashrc` command in your terminal):
-  - `export PATH=$PATH:~/ns-allinone-2.35/bin:~/ns-allinone-2.35/tcl8.5.10/unix:~/ns-allinone-2.35/tk8.5.10/unix`
-  - `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/ns-allinone-2.35/otcl-1.14:~/ns-allinone-2.35/lib`
-  - `export TCL_LIBRARY=$TCL_LIB:~/ns-allinone-2.35/tcl8.5.10/library:/usr/lib`
-* Paste the following command in your terminal:
-  - `source ~/.bashrc`
+``` bash
+sudo apt update
+```
 
-An example of how to simulate IMDIR and Anycast AODV:`~/ns-allinone-2.35/ns-2.35/idmidr_example`
+``` bash
+sudo apt install build-essential autoconf automake libxmu-dev gcc git
+```
 
-ns-2.35 with IDMIDR patched was tested on Ubuntu 10.04, 11.04 and Debian 6.
+``` bash
+gedit /etc/apt/sources.list
+```
+
+Add this line
+``` bash
+deb http://in.archive.ubuntu.com/ubuntu/ bionic main universe
+```
+
+``` bash
+sudo apt update
+```
+
+## For any GPG error, include the following command:
+``` bash
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys {PUBLIC KEY/NO_PUBKEY}
+```
+
+``` bash
+sudo apt update
+```
+
+``` bash
+sudo apt install gcc-4.8 g++-4.8
+```
+
+## Prerequisites:
+Download N2 simulator 
+
+``` bash
+git clone https://github.com/MaDycloud-MD/ns-allinone-2.35.git
+```
+    
+``` bash
+./install
+```
+
+
+## Later: {CHANGE YOUR_USERNAME TO ubuntu/machine USERNAME}
+
+``` bash
+gedit ~/.bashrc
+```
+
+## ADD THIS LINES ↓
+``` bash
+export PATH=$PATH:/home/YOUR_USERNAME/ns-allinone-2.35/bin:/home/YOUR_USERNAME/ns-allinone-2.35/tcl8.5.10/unix:/home/YOUR_USERNAME/ns-allinone-2.35/tk8.5.10/unix
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/YOUR_USERNAME/ns-allinone-2.35/otcl-1.14:/home/YOUR_USERNAME/ns-allinone-2.35/lib
+```
+
+``` bash
+source ~/.bashrc 
+```
+
